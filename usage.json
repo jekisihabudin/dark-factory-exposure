@@ -8,7 +8,7 @@
     "checker"
   ],
   "dispatch_at_wib": "2026-12-19T09:44:45+07:00",
-  "run_finished_at_wib": "2026-12-19T10:12:00+07:00",
+  "run_finished_at_wib": "2026-12-19T10:12+07:00 (minute precision, final band commit)",
   "stages_completed": [
     1
   ],

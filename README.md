@@ -19,10 +19,11 @@ decides whether to accept what comes back.
   and cost honestly (token counts were not instrumented).
 - `stage-1/` is the service the band built: Python 3.12 standard
   library only, SQLite persistence, its own `Dockerfile` and `RUN.md`.
-  Endpoints include `/health`, `/releases`, `/advisories`, `/exploited`,
-  `/deployments/`, `/scans`, `/changes`, `/exposures`, `/plans`,
-  `/summary`, `/tokens`.
-- The checker committed each passed work item; final commit `9136d1b`
+  Endpoints include `/health`, `/releases`, `/advisories`
+  (+ `/{id}/exploited`), `/deployments/` (+ `/{id}/scans`, `/{id}/changes`),
+  `/exposures`, `/plans`, `/summary`, `/tokens`.
+- The checker committed each passed work item; final commit `9136d1b` in the band's work repo
+  (hashes are from that repo, not this packaging repo)
   "Complete Dark Factory Stage 1 implementation and tests".
 
 ## Run stage-1
@@ -51,7 +52,9 @@ Tests: `cd stage-1 && PYTHONPATH=. python3 -m unittest discover -s tests`
   room, and restarted clean — no steering inside any run.
 - Token usage unknown (not instrumented); Gemini free tier, cost
   expected $0 but unverified.
-- `stage-1/run_tests.py` has a path bug; use the unittest command above.
+- `stage-1/run_tests.py` and `check_item*.py` have path bugs; use the
+  unittest command above. `stage-1/RUN.md` docker commands assume the
+  repo root as cwd.
 - Room log scope: `room.json` (full export, 68 events) covers dispatch,
   decomposition, and the Item 1 verdict; later items are evidenced by
   staged checker commits, and no final report was posted in that room.

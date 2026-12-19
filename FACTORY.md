@@ -15,8 +15,9 @@ whether to accept what comes back.
 | **@builder** | Implements one work item at a time in the workdir, in small verifiable steps. Never marks its own work done. | Mentions @checker with the changed files and how to run them. |
 | **@checker** | Runs the checks (tests, boot check, lint). Pass = marks the item done. Fail = sends it back with the exact failing output. | Posts a verdict per item; at the end writes the handover note. |
 
-Seats share one room. All coordination happens through room messages and
-the work-item board — never through side channels. A seat only acts on
+Seats are designed to share one room, coordinating through room
+messages and the work-item board. (In run 3 the seats also belonged
+to earlier failed-run rooms; see honest scope below.) A seat only acts on
 messages that mention it or on board items assigned to it.
 
 ## Rules every seat follows
@@ -52,7 +53,8 @@ job pasted into room
   a requirement); this factory defaults to the Gemini free tier through
   an API — Gemini is not open-weight — and the model is swappable via env,
   including to an open-weight model served through an API.
-- **Local rehearsal**: `factory/` in this repo mirrors the same room /
+- **Local rehearsal**: a `factory/` harness in our working repo (not
+  included in this submission repo) mirrors the same room /
   seat / mandate shape in stdlib-only Python, so the factory can be
   rehearsed and tested without a BAND account. Same mandates, same
   handoff protocol.
@@ -68,8 +70,7 @@ its stages, its tests, its file and endpoint names.
 
 ## Reuse
 
-Open-source libraries, models and the rehearsal harness in this repo are
-ours to reuse. Nothing in the mandates is copied from another team's
+Open-source libraries and models are ours to reuse. Nothing in the mandates is copied from another team's
 factory.
 
 ## Run 3 room log — honest scope
@@ -88,3 +89,7 @@ have gone there instead. Items 2-5 and the final stage-1 commit
 the result repository, not by text in this room. No checker final
 report was posted in the run-3 room. We do not claim a complete room
 log for every item.
+
+Note: the protocol's final `handover.md`/final report was not produced
+in run 3; stage completion is evidenced by staged commits (see above).
+Commit hashes cited are from the band's work repo, not this repo.
