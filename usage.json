@@ -1,0 +1,29 @@
+{
+  "factory": "dark-factory",
+  "harness": "band-sdk[gemini] (remote agent)",
+  "model": "gemini-3.5-flash-lite",
+  "seats": [
+    "planner",
+    "builder",
+    "checker"
+  ],
+  "dispatch_at_wib": "2026-12-19T09:44:45+07:00",
+  "run_finished_at_wib": "2026-12-19T10:12:00+07:00",
+  "stages_completed": [
+    1
+  ],
+  "generate_calls_succeeded": {
+    "planner": 30,
+    "builder": 158,
+    "checker": 78,
+    "total": 266
+  },
+  "tokens": {
+    "input": null,
+    "output": null,
+    "note": "Token usage was not instrumented in seat logs; counts unknown, not estimated. Successful generate-call counts above are from seat logs."
+  },
+  "cost_usd": null,
+  "cost_note": "Gemini free tier; expected 0, actual billed cost unverified.",
+  "failed_attempts_before_run3": "Run 1 stalled (tool-handler bug), run 2 stalled (daily quota of previous model exhausted). Their usage is not included above."
+}
