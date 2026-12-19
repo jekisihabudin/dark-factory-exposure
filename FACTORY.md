@@ -71,3 +71,20 @@ its stages, its tests, its file and endpoint names.
 Open-source libraries, models and the rehearsal harness in this repo are
 ours to reuse. Nothing in the mandates is copied from another team's
 factory.
+
+## Run 3 room log — honest scope
+
+`room.json` is the full export of the run-3 room (68 events). It shows:
+the single human dispatch (09:44 WIB), the planner's decomposition
+handoff to @builder, the builder's Work Item 1 handoff to @checker, and
+the checker's Item 1 pass verdict with command and output (09:49 WIB),
+plus tool-call/result events. Two-way @mention handoffs between all
+three seats are present, but thin: one text message per seat.
+
+Text messages in this room stop after Item 1. The seats also belonged
+to the two earlier (failed) run rooms, and later handoffs appear to
+have gone there instead. Items 2-5 and the final stage-1 commit
+(9136d1b, 10:12 WIB) are evidenced by the checker's staged commits in
+the result repository, not by text in this room. No checker final
+report was posted in the run-3 room. We do not claim a complete room
+log for every item.

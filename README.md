@@ -52,3 +52,7 @@ Tests: `cd stage-1 && PYTHONPATH=. python3 -m unittest discover -s tests`
 - Token usage unknown (not instrumented); Gemini free tier, cost
   expected $0 but unverified.
 - `stage-1/run_tests.py` has a path bug; use the unittest command above.
+- Room log scope: `room.json` (full export, 68 events) covers dispatch,
+  decomposition, and the Item 1 verdict; later items are evidenced by
+  staged checker commits, and no final report was posted in that room.
+  See FACTORY.md "Run 3 room log — honest scope".
